@@ -22,7 +22,7 @@ deadline. The money is always where it should be: on-chain, and impossible to fa
 | **Explorer** | [CookieScan](https://cookiescan.io/address/5Pb9fVyi7t9b5wxDb6tJSNyZUbcuw1uqqacnCYUGq97j) |
 | **Deploy tx** | [`KGZNyy25…q1piJQQ`](https://cookiescan.io/tx/KGZNyy25MgYGDnR6HmkWeiP1XvEfZrpNkpGXpdBaUgLQkXGeQQFMyesP7c4UoknM9A3PycjgDrNKWGYKq1piJQQ) |
 | **Wallet** | Nightly |
-| **Live demo** | **[cookiebounties.vercel.app](https://cookiebounties.vercel.app)** |
+| **Live demo** | **[cookiebounties.xyz](https://cookiebounties.xyz)** |
 
 The Anchor program is **live and holding real COOK in escrow** — every create, fund, submit,
 approve and refund in the app is a real transaction on Cookie Chain.
@@ -54,7 +54,7 @@ POST ──▶ FUND ──▶ BUILD ──▶ SUBMIT ──▶ REVIEW ──▶ 
 - 📊 **Real analytics** — the marketplace, activity feed and leaderboard are computed from indexed
   on-chain state (nothing hardcoded).
 - 🔁 **Self-updating board** — an indexer reconciles chain → Neon after every action, every 20s in
-  the app, and on a Vercel Cron.
+  the app, and on a GitHub Actions schedule.
 - 🧱 **Non-custodial** — the backend never holds keys or funds; every transfer is signed in Nightly.
 
 ## Architecture
@@ -129,7 +129,7 @@ NEXT_PUBLIC_APP_URL=http://localhost:3000
 
 # Server-only secret — set in your host's env, never in git
 DATABASE_URL=<your neon connection string>
-# Optional: require this on the Vercel Cron GET to /api/indexer/sync
+# Optional: require this on the scheduled GET to /api/indexer/sync
 CRON_SECRET=<random string>
 ```
 
@@ -181,7 +181,7 @@ src/
   app/
     page.tsx / dashboard/       Server routes: read bounties + activity, render the client app
     api/metadata/               Off-chain metadata store (the URI is what goes on-chain)
-    api/indexer/sync/           Reconcile chain → Neon (POST from app, GET for Vercel Cron)
+    api/indexer/sync/           Reconcile chain → Neon (POST from app, GET for the schedule)
   components/cookie/            The app shell, bounty card, live countdown
   lib/
     cookie/                     chain config, types, seed, analytics, service (reads), indexer
